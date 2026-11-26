@@ -52,7 +52,7 @@ USER 0
 
 WORKDIR ${B19_HOME}
 
-COPY --chown=${B19_UID}:${B19_GID} .container/root/ /
+COPY .container/root/ /
 
 RUN --mount=type=bind,from=fetch,source=.,target=/fetch                                           \
     --mount=type=cache,target=${B19_DOWNLOAD_PATH},sharing=shared,uid=${B19_UID},gid=${B19_GID}   \
@@ -66,7 +66,10 @@ RUN --mount=type=bind,from=fetch,source=.,target=/fetch                         
 # hadolint ignore=DL3066 # B19_UID comes from the root
 USER ${B19_UID}
 
-COPY --chown=${B19_UID}:${B19_GID} .container/user/ /
+COPY --chown=${B19_UID}:${B19_GID} .container/user/app/ /app/
+COPY .container/user/command.d/ /command.d/
+COPY .container/user/entrypoint.d/ /entrypoint.d/
+COPY --chown=${B19_UID}:${B19_GID} .container/user/test.d/ /test.d/
 
 ARG M6E_VERSION
 RUN --mount=type=bind,from=fetch,source=.,target=/fetch                                             \
