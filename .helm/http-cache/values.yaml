@@ -41,12 +41,3 @@ projectfile:
       - -c
       - '[ "$PF_TEST_PROTOCOL" != TCP ] || exec 3<>"/dev/tcp/$PF_TEST_HOST/$PF_TEST_PORT"'
   terminationGracePeriodSeconds: 30
-  routes:
-    web:
-      port: http
-  networkPolicy:
-    ingress:
-      - from:
-          - namespaceSelector: {}
-        ports:
-          - port: http

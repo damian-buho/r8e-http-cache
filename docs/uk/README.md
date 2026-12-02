@@ -67,13 +67,8 @@ services:
     stop_grace_period: 30s
     volumes:
       - cache-responses:/app/cache
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.cache-web.rule: "Host(`${DOMAIN:?DOMAIN is required}`)"
-      traefik.http.routers.cache-web.entrypoints: "websecure"
-      traefik.http.routers.cache-web.tls: "true"
-      traefik.http.routers.cache-web.service: "cache-web"
-      traefik.http.services.cache-web.loadbalancer.server.port: "8080"
+    ports:
+      - "127.0.0.1:8080:8080"
 volumes:
   cache-responses:
     labels:
