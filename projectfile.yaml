@@ -96,6 +96,7 @@ org:
           - port: 8080
             name: http
             protocol: tcp
+            speaks: http
     architecture:
       - amd64
       - arm64
@@ -108,6 +109,23 @@ org:
       fragments:
         parents:
           - url: ssh://git@kiota.ch/b19/ubuntu.git
+    deploy:
+      default:
+        cache:
+          runs: http-cache
+          shape: singleton
+          size: micro
+          keeps:
+            responses:
+              at: /app/cache
+              worth: rebuildable
+          offers:
+            web:
+              port: http
+              to: everyone
+              at: ${domain}
+          needs:
+            upstream: internet
     status: maintained
 repositories:
   - branch: main
