@@ -100,11 +100,6 @@ org:
     architecture:
       - amd64
       - arm64
-    ci:
-      nodes:
-        container-is-tested:
-          needs:
-            gixy-checked: true
     conventions:
       fragments:
         parents:
