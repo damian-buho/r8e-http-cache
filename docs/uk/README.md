@@ -49,29 +49,44 @@ HTTPS-кешувальний проксі на основі nginx, з апстр
 
 services:
   cache:
+    # primary ref of org.projectfile.sinks
     image: docker.io/damianbuho/r8e-http-cache:latest
+    # shape singleton ← org.projectfile.deploy.default.cache.shape
     restart: "unless-stopped"
+    # secure default; org.projectfile.bridge.compose.example.read-only: false disables
     read_only: true
+    # secure default
     cap_drop: [ALL]
+    # secure default
     security_opt: [no-new-privileges:true]
     tmpfs:
+      # a quarter of the memory, size micro ← org.projectfile.deploy.default.cache.size
       - /tmp:size=64m
+      # an eighth of the memory, size micro ← org.projectfile.deploy.default.cache.size
       - /run/b19:size=32m
     deploy:
       resources:
         limits:
+          # size micro ← org.projectfile.deploy.default.cache.size
           cpus: "0.5"
+          # size micro ← org.projectfile.deploy.default.cache.size
           memory: 256m
     healthcheck:
+      # org.projectfile.health.combined
       test: ["CMD", "healthcheck.d"]
+    # org.projectfile.health.stop-timeout plus 10s
     stop_grace_period: 30s
     volumes:
+      # org.projectfile.deploy.default.cache.keeps.responses
       - cache-responses:/app/cache
     ports:
+      # org.projectfile.deploy.default.cache.offers.web, to operators
       - "127.0.0.1:8080:8080"
 volumes:
+  # org.projectfile.deploy.default.cache.keeps.responses
   cache-responses:
     labels:
+      # org.projectfile.deploy.default.cache.keeps.responses
       org.projectfile.deploy.worth: "rebuildable"
 ```
 
