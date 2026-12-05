@@ -10,8 +10,8 @@ apiVersion: v2
 name: http-cache
 description: Caching HTTP proxy
 type: application
-version: 0.10.10
-appVersion: 0.10.10
+version: 0.11.0
+appVersion: 0.11.0
 kubeVersion: '>=1.30.0-0'
 sources:
   - https://github.com/damian-buho/r8e-http-cache
@@ -30,5 +30,5 @@ dependencies:
 annotations:
   artifacthub.io/images: |
     - name: http-cache
-      image: docker.io/damianbuho/r8e-http-cache:0.10.10
+      image: docker.io/damianbuho/r8e-http-cache:0.11.0
   artifacthub.io/license: MIT
